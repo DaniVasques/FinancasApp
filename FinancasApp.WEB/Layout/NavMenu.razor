@@ -1,0 +1,95 @@
+﻿<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">🌸 FinancasApp</a>
+        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</div>
+
+<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="icon-emoji">🏠</span> Principal
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="categorias">
+                <span class="icon-emoji">📋</span> Categorias
+            </NavLink>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="movimentacoes">
+                <span class="icon-emoji">💰</span> Movimentações
+            </NavLink>
+        </div>
+    </nav>
+</div>
+
+<style>
+    /* Cores suaves e femininas */
+    .top-row {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+        box-shadow: 0 2px 8px rgba(240, 147, 251, 0.3);
+    }
+
+    .navbar-brand {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        font-size: 1.1rem;
+    }
+
+    .nav-scrollable {
+        background: linear-gradient(to bottom, #ffe0eb 0%, #fff0f6 100%);
+    }
+
+    .nav-link {
+        border-radius: 12px;
+        margin: 4px 0;
+        transition: all 0.3s ease;
+        color: #d63384 !important;
+        font-weight: 500;
+    }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f1 100%);
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(214, 51, 132, 0.15);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(240, 147, 251, 0.4);
+        }
+
+    .icon-emoji {
+        margin-right: 12px;
+        font-size: 1.3em;
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    .nav-link.active .icon-emoji {
+        filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.3));
+    }
+
+    .nav-link:hover .icon-emoji {
+        transform: scale(1.15);
+    }
+</style>
+
+@code {
+    private bool collapseNavMenu = true;
+
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+
+
+}
